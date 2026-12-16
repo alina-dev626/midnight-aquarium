@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Aquarium: Forgery Files — 24 tanks, 336 slips, 12 kinds, 4 modes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔦</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <div class="logo">🔦</div>
+    <div>
+      <h1>Midnight Aquarium: Forgery Files</h1>
+      <p>24 tanks · 336 slips · 12 kinds of forgery · 4 modes · UV lamp · flicker comparator · evidence ledger</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span id="score">0</span><label>score</label></div>
+    <div class="stat"><span id="combo">×1</span><label>combo</label></div>
+    <div class="stat"><span id="timer">--</span><label>oxygen</label></div>
+    <div class="stat"><span id="remain">14</span><label>slips left</label></div>
+  </div>
+</header>
+
+<main>
+  <section id="stage">
+    <div class="panel-head">
+      <span class="tag real">EXHIBIT A · the real tank</span>
+      <span id="caseTitle">Case 1 — The Coral Gallery</span>
+      <span class="tag fake">EXHIBIT B · the forgery</span>
+    </div>
+    <div id="panels">
+      <canvas id="cvA" width="640" height="480"></canvas>
+      <canvas id="cvB" width="640" height="480"></canvas>
+    </div>
+    <div id="suspectBar">
+      <span id="suspectFace">🦑</span>
+      <p id="suspectLine">Night shift, inspector. Someone swapped exhibits after closing. Find every slip before the oxygen runs out.</p>
+    </div>
+  </section>
+
+  <aside id="side">
+    <div class="card">
+      <h2>Modes</h2>
+      <div class="btnrow">
+        <button data-mode="cases" class="mode active">🗂 Case Files (24)</button>
+        <button data-mode="daily" class="mode">📅 Daily Case</button>
+        <button data-mode="endless" class="mode">♾ Endless Patrol</button>
+        <button data-mode="flicker" class="mode">⚡ Flicker Lab</button>
+      </div>
+      <div class="btnrow">
+        <button id="prevCase">◀ Prev tank</button>
+        <select id="casePick" aria-label="Pick a tank"></select>
+        <button id="nextCase">Next tank ▶</button>
+      </div>
+      <p id="modeDesc">Case Files: clear all 24 tanks, earn up to ★★★ each. Daily: one seeded case a day. Endless: fresh forged tanks forever. Flicker Lab: A blinks into B non-stop, 150s oxygen.</p>
+      <p id="progressLine">Tank 1 of 24 · cleared 0 · stars ☆☆☆</p>
+      <div id="tankGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Inspector's tools</h2>
+      <button id="toolUv" class="tool">🔦 UV Lamp <small>forged paint glows · 8s · −30</small></button>
+      <button id="toolFlicker" class="tool">⚡ Flicker Comparator <small>blink A/B in place · 6s · −30</small></button>
+      <button id="toolSonar" class="tool">📡 Sonar Hint <small>ping one slip · −80</small></button>
+      <button id="toolLedger" class="tool">📒 Evidence Ledger <small>kinds still hiding</small></button>
+      <p id="toolMsg">Click either tank where the forgery slipped. Wrong clicks cost 5 seconds of oxygen.</p>
+    </div>
+
+    <div class="card" id="ledgerCard">
+      <h2>Evidence ledger</h2>
+      <ul id="ledger"></ul>
+    </div>
+  </aside>
+</main>
+
+<div id="overlay" hidden>
+  <div class="sheet">
+    <h2 id="ovTitle">Case closed</h2>
+    <p id="ovBody"></p>
+    <div class="btnrow center">
+      <button id="ovNext">Next tank ▶</button>
+      <button id="ovReplay">Replay this tank</button>
+    </div>
+  </div>
+</div>
+
+<script src="scenes.js"></script>
+<script src="draw.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
